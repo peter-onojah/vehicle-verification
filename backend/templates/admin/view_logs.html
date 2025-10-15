@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}Verification Logs - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-history me-2"></i>Verification Logs
+                </h2>
+                <p class="text-muted mb-0">Monitor all vehicle verification activities</p>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-info fs-6">
+                    <i class="fas fa-database me-1"></i>
+                    {{ total_logs }} Total Records
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card primary">
+            <div class="stat-number">{{ success_count }}</div>
+            <div class="stat-label">Successful</div>
+            <i class="fas fa-check-circle fa-2x mt-3 opacity-50" style="color: #667eea;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card success">
+            <div class="stat-number">{{ failed_count }}</div>
+            <div class="stat-label">Not Found</div>
+            <i class="fas fa-search fa-2x mt-3 opacity-50" style="color: #4facfe;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card danger">
+            <div class="stat-number">{{ stolen_count }}</div>
+            <div class="stat-label">Stolen Vehicles</div>
+            <i class="fas fa-exclamation-triangle fa-2x mt-3 opacity-50" style="color: #fa709a;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card warning">
+            <div class="stat-number">{{ today_count }}</div>
+            <div class="stat-label">Today's Activity</div>
+            <i class="fas fa-clock fa-2x mt-3 opacity-50" style="color: #f093fb;"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Search and Filters -->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <form method="get" class="d-flex">
+                    <input type="text" name="q" class="form-control me-2" placeholder="Search by plate number or agent..." value="{{ request.GET.q }}">
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="status" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="success" {% if request.GET.status == 'success' %}selected{% endif %}>Success</option>
+                    <option value="failed" {% if request.GET.status == 'failed' %}selected{% endif %}>Failed</option>
+                    <option value="stolen" {% if request.GET.status == 'stolen' %}selected{% endif %}>Stolen</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="type" onchange="this.form.submit()">
+                    <option value="">All Types</option>
+                    <option value="text" {% if request.GET.type == 'text' %}selected{% endif %}>Text Input</option>
+                    <option value="image" {% if request.GET.type == 'image' %}selected{% endif %}>Image Upload</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Verification Logs Table -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list me-2"></i>Verification History
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if logs %}
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Agent</th>
+                        <th>Plate Number</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Vehicle Details</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>
+                            <small class="text-muted">{{ log.timestamp|date:"M d, Y" }}</small><br>
+                            <small>{{ log.timestamp|time:"H:i:s" }}</small>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle-sm me-2">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <strong class="d-block">{{ log.agent.username }}</strong>
+                                    <small class="text-muted">{{ log.agent.get_user_type_display }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>{{ log.plate_number }}</strong>
+                        </td>
+                        <td>
+                            {% if log.verification_type == 'text' %}
+                            <span class="badge bg-info">
+                                <i class="fas fa-keyboard me-1"></i>Text
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning">
+                                <i class="fas fa-camera me-1"></i>Image
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.status == 'success' %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-check me-1"></i>Success
+                            </span>
+                            {% elif log.status == 'failed' %}
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-times me-1"></i>Not Found
+                            </span>
+                            {% else %}
+                            <span class="badge bg-danger">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Stolen
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if log.vehicle %}
+                            <small>
+                                <strong>{{ log.vehicle.make }} {{ log.vehicle.model }}</strong><br>
+                                {{ log.vehicle.color }} • {{ log.vehicle.year }}
+                            </small>
+                            {% else %}
+                            <span class="text-muted">No vehicle data</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                {% if log.vehicle %}
+                                <a href="{% url 'edit_vehicle' log.vehicle.id %}" class="btn btn-sm btn-outline-warning" title="View Vehicle">
+                                    <i class="fas fa-car"></i>
+                                </a>
+                                {% endif %}
+                                <button class="btn btn-sm btn-outline-info" onclick="showLogDetails({{ log.id }})" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if logs.has_other_pages %}
+        <nav aria-label="Logs pagination">
+            <ul class="pagination justify-content-center">
+                {% if logs.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ logs.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in logs.paginator.page_range %}
+                    {% if logs.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if logs.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ logs.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.type %}&type={{ request.GET.type }}{% endif %}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-history fa-4x text-muted mb-3"></i>
+            <h5 class="text-muted">No verification logs found</h5>
+            <p class="text-muted">Verification activity will appear here once agents start using the system.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Log Details Modal -->
+<div class="modal fade" id="logDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: var(--card-bg); border: 1px solid #2d3748;">
+            <div class="modal-header">
+                <h5 class="modal-title">Verification Log Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="logDetailsContent">
+                <!-- Details will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showLogDetails(logId) {
+    // For now, we'll show a simple message. You can enhance this with AJAX to fetch detailed log info
+    const modalContent = document.getElementById('logDetailsContent');
+    modalContent.innerHTML = `
+        <div class="text-center py-4">
+            <i class="fas fa-info-circle fa-3x text-info mb-3"></i>
+            <h5>Log Details</h5>
+            <p class="text-muted">Detailed log information for ID: ${logId}</p>
+            <p class="text-muted">This can be enhanced to show complete log details via AJAX.</p>
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('logDetailsModal'));
+    modal.show();
+}
+</script>
+
+<style>
+.avatar-circle-sm {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+}
+</style>
+{% endblock %}

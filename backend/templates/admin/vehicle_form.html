@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}{% if vehicle %}Edit{% else %}Add{% endif %} Vehicle - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-{% if vehicle %}edit{% else %}plus{% endif %} me-2"></i>
+                    {% if vehicle %}Edit Vehicle{% else %}Add New Vehicle{% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="plate_number" class="form-label">Plate Number *</label>
+                            <input type="text" class="form-control" id="plate_number" name="plate_number" 
+                                   value="{{ form.plate_number.value|default:'' }}" required>
+                            {% if form.plate_number.errors %}
+                            <div class="text-danger small">{{ form.plate_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="vehicle_type" class="form-label">Vehicle Type *</label>
+                            <select class="form-select" id="vehicle_type" name="vehicle_type" required>
+                                <option value="">Select Type</option>
+                                <option value="car" {% if form.vehicle_type.value == 'car' %}selected{% endif %}>Car</option>
+                                <option value="motorcycle" {% if form.vehicle_type.value == 'motorcycle' %}selected{% endif %}>Motorcycle</option>
+                                <option value="truck" {% if form.vehicle_type.value == 'truck' %}selected{% endif %}>Truck</option>
+                                <option value="bus" {% if form.vehicle_type.value == 'bus' %}selected{% endif %}>Bus</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="make" class="form-label">Make *</label>
+                            <input type="text" class="form-control" id="make" name="make" 
+                                   value="{{ form.make.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="model" class="form-label">Model *</label>
+                            <input type="text" class="form-control" id="model" name="model" 
+                                   value="{{ form.model.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="year" class="form-label">Year *</label>
+                            <input type="number" class="form-control" id="year" name="year" 
+                                   value="{{ form.year.value|default:'' }}" min="1900" max="{% now 'Y' %}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="color" class="form-label">Color *</label>
+                            <input type="text" class="form-control" id="color" name="color" 
+                                   value="{{ form.color.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="registration_date" class="form-label">Registration Date *</label>
+                            <input type="date" class="form-control" id="registration_date" name="registration_date" 
+                                   value="{{ form.registration_date.value|default:'' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="engine_number" class="form-label">Engine Number *</label>
+                            <input type="text" class="form-control" id="engine_number" name="engine_number" 
+                                   value="{{ form.engine_number.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="chassis_number" class="form-label">Chassis Number *</label>
+                            <input type="text" class="form-control" id="chassis_number" name="chassis_number" 
+                                   value="{{ form.chassis_number.value|default:'' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="owner_name" class="form-label">Owner Name *</label>
+                        <input type="text" class="form-control" id="owner_name" name="owner_name" 
+                               value="{{ form.owner_name.value|default:'' }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="owner_contact" class="form-label">Owner Contact</label>
+                            <input type="text" class="form-control" id="owner_contact" name="owner_contact" 
+                                   value="{{ form.owner_contact.value|default:'' }}">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="is_stolen" name="is_stolen" 
+                                       {% if form.is_stolen.value %}checked{% endif %}>
+                                <label class="form-check-label" for="is_stolen">
+                                    Mark as stolen vehicle
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="owner_address" class="form-label">Owner Address</label>
+                        <textarea class="form-control" id="owner_address" name="owner_address" rows="3">{{ form.owner_address.value|default:'' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'manage_vehicles' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            {% if vehicle %}Update Vehicle{% else %}Add Vehicle{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

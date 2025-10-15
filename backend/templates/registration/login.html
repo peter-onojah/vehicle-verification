@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - Plate Verification System{% endblock %}
+
+{% block content %}
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+        <!-- Left Side - Login Form (60% width) -->
+        <div class="col-lg-7 d-flex align-items-center">
+            <div class="card login-card w-100 mx-4">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <!-- Logo Display -->
+                        <div class="logo-container mb-4">
+                            {% if logo_available %}
+                            <img src="{% static 'images/logo.png' %}" alt="Plate Verification System Logo" 
+                                 class="project-logo-large">
+                            {% else %}
+                            <div class="text-logo-combined">
+                                <i class="fas fa-shield-alt logo-icon-main"></i>
+                                <div class="logo-text-content">
+                                    <div class="logo-main">PLATE VERIFICATION</div>
+                                    <div class="logo-sub">SECURITY SYSTEM</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <h1 class="display-4 mb-3">Plate Verification System</h1>
+                        <p class="lead text-muted">Advanced Vehicle Authentication & Security Platform</p>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <form method="post">
+                                {% csrf_token %}
+                                
+                                <div class="mb-4">
+                                    <label for="username" class="form-label fs-4">
+                                        <i class="fas fa-user me-3"></i>Username
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg py-3 fs-5" id="username" name="username" 
+                                           placeholder="Enter your username" required>
+                                </div>
+                                
+                                <div class="mb-5">
+                                    <label for="password" class="form-label fs-4">
+                                        <i class="fas fa-lock me-3"></i>Password
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg py-3 fs-5" id="password" name="password" 
+                                           placeholder="Enter your password" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 py-3 fs-4 mt-3">
+                                    <i class="fas fa-sign-in-alt me-3"></i>Access Secure Portal
+                                </button>
+                            </form>
+
+                            <div class="text-center mt-5 pt-4">
+                                <div class="alert alert-dark">
+                                    <i class="fas fa-shield-alt me-2"></i>
+                                    <strong>Security Notice:</strong> This system contains sensitive law enforcement data. 
+                                    Unauthorized access is prohibited.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center py-4">
+                    <h5 class="text-muted">
+                        <i class="fas fa-code me-2"></i>
+                        Developed by Onojah Peter Ofu • Undergraduate Project
+                    </h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Features (40% width) -->
+        <div class="col-lg-5 d-flex align-items-center feature-sidebar">
+            <div class="p-5 w-100">
+                <h2 class="text-center mb-5" style="color: #667eea;">
+                    <i class="fas fa-feather-alt me-3"></i>System Features
+                </h2>
+                
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-car-crash fa-2x text-danger me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">Stolen Vehicle Detection</h5>
+                                    <p class="mb-0 text-muted">Instant identification and alert system</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-camera fa-2x text-warning me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">OCR Technology</h5>
+                                    <p class="mb-0 text-muted">Automatic license plate recognition</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-database fa-2x text-info me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">Central Database</h5>
+                                    <p class="mb-0 text-muted">Secure vehicle registry system</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-history fa-2x text-success me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">Audit Trail</h5>
+                                    <p class="mb-0 text-muted">Complete activity logging</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-user-shield fa-2x text-primary me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">Role Management</h5>
+                                    <p class="mb-0 text-muted">Admin and agent access levels</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="feature-card p-4 glass-effect rounded-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-bolt fa-2x text-warning me-4"></i>
+                                <div>
+                                    <h5 class="mb-1">Real-time Processing</h5>
+                                    <p class="mb-0 text-muted">Instant verification results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5 pt-4">
+                    <div class="stats-container">
+                        <div class="row">
+                            <div class="col-4">
+                                <h3 class="text-primary mb-1">100%</h3>
+                                <small class="text-muted">Secure</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="text-success mb-1">24/7</h3>
+                                <small class="text-muted">Available</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="text-warning mb-1">Real-time</h3>
+                                <small class="text-muted">Processing</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+/* Logo Styles */
+.project-logo-large {
+    max-width: 180px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.project-logo-large:hover {
+    transform: scale(1.05);
+}
+
+.text-logo-combined {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.logo-icon-main {
+    font-size: 4rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-text-content {
+    text-align: left;
+}
+
+.logo-main {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #e9ecef;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.logo-sub {
+    font-size: 1rem;
+    color: #a0aec0;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* Feature Sidebar */
+.feature-sidebar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-left: 1px solid #2d3748;
+}
+
+.feature-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover {
+    transform: translateX(10px);
+    border-color: #667eea;
+}
+
+.vh-100 {
+    height: 100vh;
+}
+
+.login-card {
+    border: none;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    background: var(--card-bg);
+}
+
+/* Larger text for wide screens */
+.display-4 {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.lead {
+    font-size: 1.5rem;
+}
+
+/* Ensure full height utilization */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Remove default container padding */
+.container-fluid {
+    padding: 0;
+}
+
+/* Logo container */
+.logo-container {
+    padding: 20px;
+}
+
+/* Stats container */
+.stats-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .col-lg-7, .col-lg-5 {
+        width: 100%;
+        height: auto;
+    }
+    
+    .feature-sidebar {
+        border-left: none;
+        border-top: 1px solid #2d3748;
+    }
+    
+    .text-logo-combined {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .logo-text-content {
+        text-align: center;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .lead {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-logo-large {
+        max-width: 140px;
+    }
+    
+    .logo-icon-main {
+        font-size: 3rem;
+    }
+    
+    .logo-main {
+        font-size: 1.5rem;
+    }
+    
+    .card-body.p-5 {
+        padding: 2rem !important;
+    }
+}
+</style>

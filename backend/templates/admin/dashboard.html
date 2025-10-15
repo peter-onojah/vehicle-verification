@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Plate Verification System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">Admin Dashboard</h2>
+                <p class="text-muted mb-0">
+                    <i class="fas fa-user-cog me-2"></i>Welcome, {{ user.username }} - System Administrator
+                </p>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-primary fs-6">
+                    <i class="fas fa-clock me-1"></i>
+                    {{ current_time|date:"M d, Y - H:i" }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mt-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card primary">
+            <div class="stat-number">{{ total_vehicles }}</div>
+            <div class="stat-label">Total Vehicles</div>
+            <i class="fas fa-car fa-2x mt-3 opacity-50" style="color: #667eea;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card success">
+            <div class="stat-number">{{ total_agents }}</div>
+            <div class="stat-label">Active Agents</div>
+            <i class="fas fa-user-shield fa-2x mt-3 opacity-50" style="color: #4facfe;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card warning">
+            <div class="stat-number">{{ total_verifications }}</div>
+            <div class="stat-label">Total Verifications</div>
+            <i class="fas fa-search fa-2x mt-3 opacity-50" style="color: #f093fb;"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card danger">
+            <div class="stat-number">{{ stolen_vehicles }}</div>
+            <div class="stat-label">Stolen Vehicles</div>
+            <i class="fas fa-exclamation-triangle fa-2x mt-3 opacity-50" style="color: #fa709a;"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-sign-in-alt me-2"></i>Recent Login Attempts
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>IP Address</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for attempt in recent_logins %}
+                            <tr>
+                                <td>
+                                    <i class="fas fa-user me-2"></i>
+                                    {{ attempt.username }}
+                                </td>
+                                <td>
+                                    <i class="fas fa-globe me-2"></i>
+                                    {{ attempt.ip_address }}
+                                </td>
+                                <td>
+                                    <span class="badge {% if attempt.status == 'success' %}bg-success{% else %}bg-danger{% endif %}">
+                                        <i class="fas fa-{% if attempt.status == 'success' %}check{% else %}times{% endif %} me-1"></i>
+                                        {{ attempt.status|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-clock me-2"></i>
+                                    {{ attempt.timestamp|date:"M d, H:i" }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox fa-2x mb-3"></i>
+                                    <br>No login attempts recorded
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-search me-2"></i>Recent Verifications
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover">
+                        <thead>
+                            <tr>
+                                <th>Plate Number</th>
+                                <th>Agent</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for verification in recent_verifications %}
+                            <tr>
+                                <td>
+                                    <i class="fas fa-car me-2"></i>
+                                    {{ verification.plate_number }}
+                                </td>
+                                <td>
+                                    <i class="fas fa-user me-2"></i>
+                                    {{ verification.agent.username }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-{% if verification.verification_type == 'text' %}keyboard{% else %}camera{% endif %} me-1"></i>
+                                        {{ verification.verification_type|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge 
+                                        {% if verification.status == 'success' %}bg-success
+                                        {% elif verification.status == 'stolen' %}bg-danger
+                                        {% else %}bg-warning{% endif %}">
+                                        <i class="fas fa-{% if verification.status == 'success' %}check{% elif verification.status == 'stolen' %}exclamation-triangle{% else %}times{% endif %} me-1"></i>
+                                        {{ verification.status|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-clock me-2"></i>
+                                    {{ verification.timestamp|date:"M d, H:i" }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="fas fa-inbox fa-2x mb-3"></i>
+                                    <br>No verifications recorded
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row text-center">
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'manage_vehicles' %}" class="btn btn-outline-primary w-100 py-3">
+            <i class="fas fa-car fa-2x mb-2"></i>
+            <br>Manage Vehicles
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'manage_users' %}" class="btn btn-outline-success w-100 py-3">
+            <i class="fas fa-users fa-2x mb-2"></i>
+            <br>Manage Users
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'view_logs' %}" class="btn btn-outline-warning w-100 py-3">
+            <i class="fas fa-history fa-2x mb-2"></i>
+            <br>View Logs
+        </a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a href="{% url 'login_history' %}" class="btn btn-outline-info w-100 py-3">
+            <i class="fas fa-sign-in-alt fa-2x mb-2"></i>
+            <br>Login History
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Update current time every minute
+    function updateCurrentTime() {
+        const now = new Date();
+        const options = { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+        document.querySelector('.badge.bg-primary').innerHTML = 
+            `<i class="fas fa-clock me-1"></i>${now.toLocaleDateString('en-US', options)}`;
+    }
+    
+    setInterval(updateCurrentTime, 60000);
+</script>
+{% endblock %}
